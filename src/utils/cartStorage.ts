@@ -4,17 +4,7 @@ interface CartItem extends Product {
   quantity: number;
 }
 
-
-export function saveCart(cart: CartItem[]) {
-  sessionStorage.setItem(
-    "cart",
-    JSON.stringify(cart)
-  );
-}
-
-
 export function getCart(): CartItem[] {
-
   const storedCart = sessionStorage.getItem("cart");
 
   if (!storedCart) {
@@ -22,6 +12,13 @@ export function getCart(): CartItem[] {
   }
 
   return JSON.parse(storedCart);
+}
+
+export function saveCart(cart: CartItem[]) {
+  sessionStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
 }
 
 
