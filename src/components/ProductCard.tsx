@@ -1,3 +1,5 @@
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/cartSlice";
 import type { Product } from "../types/Product";
 
 type ProductCardProps = {
@@ -5,6 +7,9 @@ type ProductCardProps = {
 };
 
 function ProductCard({ product }: ProductCardProps) {
+  // This gives the component access to Redux 
+  const dispatch = useDispatch();
+
   return (
     <div className="card h-100">
       <img
@@ -20,7 +25,7 @@ function ProductCard({ product }: ProductCardProps) {
       <div className="card-body d-flex flex-column">
         <h5>{product.title}</h5>
 
-        <p className="text-muted">{product.category}</p>
+        <p>{product.category}</p>
 
         <p>{product.description}</p>
 
@@ -30,7 +35,10 @@ function ProductCard({ product }: ProductCardProps) {
 
         <h4>${product.price}</h4>
 
-        <button className="btn btn-primary mt-auto">
+        <button 
+          className="btn btn-primary mt-auto"
+          onClick={() => dispatch(addToCart(product))}
+        >
           Add to Cart
         </button>
       </div>
