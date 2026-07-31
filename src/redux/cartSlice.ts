@@ -1,8 +1,16 @@
+// createSlice: Creates a Redux slice. A slice contains:
+// the name of the state
+// the initial state
+// reducers (functions that update the state)
+// automatically generated actions
+
+// PayloadAction: This is a TypeScript type. It describes what data (called the payload) is sent with an action
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Product } from "../types/Product";
+// Imports a helper function that reads the shopping cart from sessionStorage
 import { getCart } from "../utils/cartStorage";
 
-// CartItem interace
+// CartItem Interace
 interface CartItem extends Product {
   // extend Product number with quantity
   quantity: number;
@@ -10,8 +18,10 @@ interface CartItem extends Product {
 
 // Initial State
 // The cart starts empty
+// This allows the shopping cart to persist after refreshing the page
 const initialState: CartItem[] = getCart();
 
+// Create Slice: Everything inside this object defines how the shopping cart behaves
 const cartSlice = createSlice({
   name: "cart",
   initialState,
@@ -55,12 +65,15 @@ const cartSlice = createSlice({
 
     // updateQuantity
     updateQuantity: (state, action: PayloadAction<{ id: number; quantity: number }>) => {
+      // Searches for the product and matches product IDs
       const item = state.find((product) => product.id === action.payload.id);
 
+      // Update Quantity
       if (item) {
         item.quantity = action.payload.quantity;
       }
 
+      // Save Session Storage
       sessionStorage.setItem(
         "cart",
         JSON.stringify(state)

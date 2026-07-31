@@ -1,20 +1,29 @@
+// In this component, it stores the checkout success message
 import { useState } from "react";
+// useDispatch(): Allows the component to send actions to Redux
+// useSelector(): Allows the component to read data from the Redux store
 import { useDispatch, useSelector } from "react-redux";
 
+// Import Redux Actions
+// clearCart: Removes every product from the cart
+// removeFromCart: Deletes one product
+// updateQuantity: Changes a product's quantity.
 import { clearCart, removeFromCart, updateQuantity } from "../redux/cartSlice";
+// Imports the Redux state type
 import type { RootState } from "../redux/store";
-
+// Imports a helper function that removes the cart from sessionStorage
 import { clearCartStorage } from "../utils/cartStorage";
 
 
+// Component
 function ShoppingCart() {
-
+  // Redux Dispatch: Every Redux update starts here
   const dispatch = useDispatch();
-
+  // Checkout Message State: React automatically updates the page
   const [checkoutMessage, setCheckoutMessage] = useState("");
 
 
-  // Reads cart from Redux
+  // Read Redux Cart
   const cartItems = useSelector(
     (state: RootState) => state.cart
   );
@@ -22,7 +31,9 @@ function ShoppingCart() {
 
   // Calculate total number of products
   const totalItems = cartItems.reduce(
+    // Loops through every cart item to add quantities together
     (total, item) => total + item.quantity,
+    // Starts counting from zero
     0
   );
 
@@ -30,17 +41,20 @@ function ShoppingCart() {
   // Calculate total price
   const totalPrice = cartItems.reduce(
     (total, item) =>
+      // Calculates each product's subtotal.
       total + item.price * item.quantity,
     0
   );
 
-  // Create quantity handlers
+  // Increase Quantity Function
   const increaseQuantity = (
+    // Receives product id and current quantity
     id: number,
     currentQuantity: number
   ) => {
-
+    // Sends an action to Redux.
     dispatch(
+      // Calls your reducer
       updateQuantity({
         id,
         quantity: currentQuantity + 1,
@@ -48,13 +62,14 @@ function ShoppingCart() {
     );
   };
 
-
+// Decrease Quantity
 const decreaseQuantity = (
   id: number,
   currentQuantity: number
 ) => {
 
   if (currentQuantity === 1) {
+    // Removes the product completely
     dispatch(removeFromCart(id));
     return;
   }
@@ -62,12 +77,13 @@ const decreaseQuantity = (
   dispatch(
     updateQuantity({
       id,
+      // Otherwise
       quantity: currentQuantity - 1,
     })
   );
 };
 
-  // Checkout function
+  // Checkout Function
   const handleCheckout = () => {
 
     // Clear Redux cart
@@ -89,6 +105,7 @@ const decreaseQuantity = (
     return (
       <div>
         <h3>Your cart is empty.</h3>
+        {/* Success Message */}
         {checkoutMessage && (
           <div className="alert alert-success mt-3">
             {checkoutMessage}
@@ -100,11 +117,14 @@ const decreaseQuantity = (
 
 
    return (
+    // Container
     <div className="container py-4 text-dark">
+      {/* Bootstrap Row */}
       <div className="row">
 
-        {/* Cart Products */}
+        {/* Cart Products on Left Side */}
         <div className="col-lg-8">
+          {/* Loop Through Cart */}
           {cartItems.map((item) => (
             <div
               key={item.id}
@@ -124,7 +144,7 @@ const decreaseQuantity = (
                         height: "180px",
                         objectFit: "contain"
                       }}
-
+                      // Image Fallback
                       onError={(e) => {
                         e.currentTarget.src =
                           "https://via.placeholder.com/180";
@@ -136,10 +156,11 @@ const decreaseQuantity = (
 
                   {/* Product Details */}
                   <div className="col-md-8">
+                    {/* Product Title */}
                     <h5 className="fw-bold">{item.title}</h5>
-
+                    {/* Category */}
                     <p className="text-muted">{item.category}</p>
-
+                    {/* Price */}
                     <p>Price: ${item.price}</p>
 
                     {/* Quantity Controls */}
@@ -175,13 +196,14 @@ const decreaseQuantity = (
                       </button>
                     </div>
 
-
+                    {/* Subtotal */}
                     <p>Subtotal:{" "}
                       <strong>
                         ${(item.price * item.quantity).toFixed(2)}
                       </strong>
                     </p>
-
+                    
+                    {/* Remove Button */}
                     <button
                       className="btn btn-outline-danger"
                       onClick={() =>
@@ -199,26 +221,31 @@ const decreaseQuantity = (
 
 
         {/* Cart Summary */}
+        {/* Right Column */}
         <div className="col-lg-4">
+          {/* Summary Card */}
           <div className="card shadow-sm p-4">
+            {/* Order Summary */}
             <h4 className="fw-bold">Order Summary</h4>
 
+            {/* Horizontal Rule */}
             <hr />
 
+            {/* Total Items */}
             <p>Total Items:{" "}
               <strong>
                 {totalItems}
               </strong>
             </p>
 
-
+            {/* Total Price */}
             <h5>Total Price:{" "}
               <strong>
                 ${totalPrice.toFixed(2)}
               </strong>
             </h5>
 
-
+            {/* Checkout Button */}
             <button
               className="btn btn-success btn-lg mt-3"
               onClick={handleCheckout}
@@ -226,7 +253,7 @@ const decreaseQuantity = (
               Checkout
             </button>
 
-
+            {/* Success Alert */}
             {checkoutMessage && (
               <div className="alert alert-success mt-3">
                 {checkoutMessage}
