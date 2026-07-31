@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Product } from "../types/Product";
+import { getCart } from "../utils/cartStorage";
 
 // CartItem interace
 interface CartItem extends Product {
@@ -9,7 +10,7 @@ interface CartItem extends Product {
 
 // Initial State
 // The cart starts empty
-const initialState: CartItem[] = [];
+const initialState: CartItem[] = getCart();
 
 const cartSlice = createSlice({
   name: "cart",
@@ -38,15 +39,17 @@ const cartSlice = createSlice({
 
     // removeFromCart
     // removes Product from cart by ID
-    removeFromCart: (state, action: PayloadAction<number>) => {
-      return state.filter(
+    removeFromCart: (state, action) => {
+      const updatedCart = state.filter(
         (item) => item.id !== action.payload
       );
 
+      return updatedCart;
     },
 
     // clearCart
     clearCart: () => {
+      sessionStorage.removeItem("cart");
       return [];
     },
 
@@ -64,7 +67,6 @@ const cartSlice = createSlice({
       if(item){
         item.quantity = action.payload.quantity;
       }
-
     }
 
   },

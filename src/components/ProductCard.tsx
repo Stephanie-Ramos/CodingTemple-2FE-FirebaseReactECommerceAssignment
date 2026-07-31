@@ -37,7 +37,8 @@ function ProductCard({ product }: ProductCardProps) {
 
         <button 
           className="btn btn-primary mt-auto"
-          onClick={() => dispatch(addToCart(product))}
+          onClick={() => 
+            dispatch(addToCart(product))}
         >
           Add to Cart
         </button>
