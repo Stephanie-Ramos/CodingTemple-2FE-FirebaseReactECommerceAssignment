@@ -8,7 +8,7 @@ function Home() {
 
   return (
     <div className="container mt-5">
-      <h1 className="mb-4">FakeStore Products</h1>
+      <h1 className="mb-4 text-dark">FakeStore Products</h1>
 
       <CategorySelect
         selectedCategory={selectedCategory}

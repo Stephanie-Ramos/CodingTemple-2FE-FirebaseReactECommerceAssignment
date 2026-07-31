@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Product } from "../types/Product";
+import type { Product } from "../types/Product";
 
 
 const api = axios.create({
