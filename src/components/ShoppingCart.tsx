@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { clearCart, removeFromCart } from "../redux/cartSlice";
+import { clearCart, removeFromCart, updateQuantity } from "../redux/cartSlice";
 import type { RootState } from "../redux/store";
 
 import { clearCartStorage } from "../utils/cartStorage";
@@ -34,6 +34,38 @@ function ShoppingCart() {
     0
   );
 
+  // Create quantity handlers
+  const increaseQuantity = (
+    id: number,
+    currentQuantity: number
+  ) => {
+
+    dispatch(
+      updateQuantity({
+        id,
+        quantity: currentQuantity + 1,
+      })
+    );
+  };
+
+
+const decreaseQuantity = (
+  id: number,
+  currentQuantity: number
+) => {
+
+  if (currentQuantity === 1) {
+    dispatch(removeFromCart(id));
+    return;
+  }
+
+  dispatch(
+    updateQuantity({
+      id,
+      quantity: currentQuantity - 1,
+    })
+  );
+};
 
   // Checkout function
   const handleCheckout = () => {
@@ -99,7 +131,32 @@ function ShoppingCart() {
               {/* Product Details */}
               <div className="col-md-9">
                 <h5>{item.title}</h5>
-                <p>Quantity: {item.quantity}</p>
+
+                <div className="d-flex align-items-center gap-2 mb-3">
+                  <strong>Quantity:</strong>
+
+                  <button
+                    className="btn btn-outline-secondary btn-sm"
+                    onClick={() =>
+                      decreaseQuantity(item.id, item.quantity)
+                    }
+                  >
+                    −
+                  </button>
+
+                  <span>{item.quantity}</span>
+
+                  <button
+                    className="btn btn-outline-secondary btn-sm"
+                    onClick={() =>
+                      increaseQuantity(item.id, item.quantity)
+                    }
+                  >
+                    +
+                  </button>
+
+                </div>
+
                 <p>Price: ${item.price}</p>
                 <p>Subtotal: $ {(item.price * item.quantity).toFixed(2)}</p>
 

@@ -54,21 +54,19 @@ const cartSlice = createSlice({
     },
 
     // updateQuantity
-    updateQuantity: (
-      state,
-      action: PayloadAction<{id:number; quantity:number}>
-    ) => {
+    updateQuantity: (state, action: PayloadAction<{ id: number; quantity: number }>) => {
+      const item = state.find((product) => product.id === action.payload.id);
 
-      const item = state.find(
-        product => product.id === action.payload.id
-      );
-
-
-      if(item){
+      if (item) {
         item.quantity = action.payload.quantity;
       }
-    }
 
+      sessionStorage.setItem(
+        "cart",
+        JSON.stringify(state)
+      );
+
+    },
   },
 });
 
