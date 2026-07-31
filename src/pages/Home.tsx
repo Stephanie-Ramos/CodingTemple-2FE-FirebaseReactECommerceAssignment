@@ -17,15 +17,18 @@ function Home() {
 
   return (
     <div className="container mt-5">
-      <h1 className="mb-4 text-dark">FakeStore Products</h1>
+      <h1 className="display-4 fw-bold text-center mb-4 text-dark">
+        FakeStore Products
+      </h1>
+
+      <p className="text-center text-muted mb-5">
+        Browse products and add them to your shopping cart.
+      </p>
 
       <CategorySelect
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
       />
-      <Link to="/cart" className="btn btn-success mb-3">
-        Go to Cart
-      </Link>
 
       <ProductList selectedCategory={selectedCategory} />
     </div>

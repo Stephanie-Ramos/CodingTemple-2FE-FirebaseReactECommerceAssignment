@@ -12,8 +12,8 @@ function Cart() {
   console.log("Cart page state:", cart);
 
   return (
-    <div className="container mt-4">
-      <h1 className="mb-4">
+    <div className="container py-4">
+      <h1 className="display-5 fw-bold text-dark">
         Shopping Cart
       </h1>
 

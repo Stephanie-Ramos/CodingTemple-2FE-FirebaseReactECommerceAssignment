@@ -23,17 +23,26 @@ function ProductCard({ product }: ProductCardProps) {
       />
 
       <div className="card-body d-flex flex-column">
-        <h5>{product.title}</h5>
+        <h5
+          className="card-title"
+          style={{ minHeight: "60px" }}
+        >
+          {product.title}
+        </h5>
 
         <p>{product.category}</p>
 
-        <p>{product.description}</p>
+        <p className="text-muted">
+          {product.description.substring(0, 100)}...
+        </p>
 
         <p>
           ⭐ {product.rating.rate} ({product.rating.count} reviews)
         </p>
 
-        <h4>${product.price}</h4>
+        <h4 className="text-success fw-bold">
+          ${product.price}
+        </h4>
 
         <button 
           className="btn btn-primary mt-auto"
