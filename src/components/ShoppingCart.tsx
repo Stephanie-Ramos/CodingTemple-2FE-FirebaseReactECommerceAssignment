@@ -99,106 +99,145 @@ const decreaseQuantity = (
   }
 
 
-  return (
-    <div> 
-      {cartItems.map((item) => (
-        <div
-          key={item.id}
-          className="card mb-3"
-        >
-          <div className="card-body">
-            <div className="row align-items-center">
+   return (
+    <div className="container py-4 text-dark">
+      <div className="row">
+
+        {/* Cart Products */}
+        <div className="col-lg-8">
+          {cartItems.map((item) => (
+            <div
+              key={item.id}
+              className="card shadow-sm mb-4"
+            >
+              <div className="card-body">
+                <div className="row align-items-center">
 
 
-              {/* Product Image */}
-              <div className="col-md-3">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="img-fluid"
-                  style={{
-                    height: "150px",
-                    objectFit: "contain"
-                  }}
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://via.placeholder.com/150";
-                  }}
-                />
+                  {/* Product Image */}
+                  <div className="col-md-4 text-center">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="img-fluid"
+                      style={{
+                        height: "180px",
+                        objectFit: "contain"
+                      }}
 
-              </div>
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "https://via.placeholder.com/180";
+                      }}
 
-              {/* Product Details */}
-              <div className="col-md-9">
-                <h5>{item.title}</h5>
+                    />
+                  </div>
 
-                <div className="d-flex align-items-center gap-2 mb-3">
-                  <strong>Quantity:</strong>
 
-                  <button
-                    className="btn btn-outline-secondary btn-sm"
-                    onClick={() =>
-                      decreaseQuantity(item.id, item.quantity)
-                    }
-                  >
-                    −
-                  </button>
+                  {/* Product Details */}
+                  <div className="col-md-8">
+                    <h5 className="fw-bold">{item.title}</h5>
 
-                  <span>{item.quantity}</span>
+                    <p className="text-muted">{item.category}</p>
 
-                  <button
-                    className="btn btn-outline-secondary btn-sm"
-                    onClick={() =>
-                      increaseQuantity(item.id, item.quantity)
-                    }
-                  >
-                    +
-                  </button>
+                    <p>Price: ${item.price}</p>
 
+                    {/* Quantity Controls */}
+                    <div className="d-flex align-items-center gap-2 mb-3">
+                      <strong>Quantity:</strong>
+
+                      <button
+                        className="btn btn-outline-secondary btn-sm"
+                        onClick={() =>
+                          decreaseQuantity(
+                            item.id,
+                            item.quantity
+                          )
+                        }
+                      >
+                        -
+                      </button>
+
+                      <span>
+                        {item.quantity}
+                      </span>
+
+                      <button
+                        className="btn btn-outline-secondary btn-sm"
+                        onClick={() =>
+                          increaseQuantity(
+                            item.id,
+                            item.quantity
+                          )
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
+
+
+                    <p>Subtotal:{" "}
+                      <strong>
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </strong>
+                    </p>
+
+                    <button
+                      className="btn btn-outline-danger"
+                      onClick={() =>
+                        dispatch(removeFromCart(item.id))
+                      }
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
-
-                <p>Price: ${item.price}</p>
-                <p>Subtotal: $ {(item.price * item.quantity).toFixed(2)}</p>
-
-                <button
-                  className="btn btn-danger"
-                  onClick={() =>
-                    dispatch(removeFromCart(item.id))
-                  }
-                >
-                  Remove
-                </button>
               </div>
             </div>
-          </div>
+          ))}
         </div>
 
-      ))}
+
+        {/* Cart Summary */}
+        <div className="col-lg-4">
+          <div className="card shadow-sm p-4">
+            <h4 className="fw-bold">Order Summary</h4>
+
+            <hr />
+
+            <p>Total Items:{" "}
+              <strong>
+                {totalItems}
+              </strong>
+            </p>
 
 
-      {/* Cart Summary */}
-      <div className="card p-3 mt-4 text-dark">
-        <h4>Total Items: {totalItems}</h4>
+            <h5>Total Price:{" "}
+              <strong>
+                ${totalPrice.toFixed(2)}
+              </strong>
+            </h5>
 
-        <h4>Total Price: ${totalPrice.toFixed(2)}</h4>
 
-        <button
-          className="btn btn-success mt-3 text-dark"
-          onClick={handleCheckout}
-        >
-          Checkout
-        </button>
+            <button
+              className="btn btn-success btn-lg mt-3"
+              onClick={handleCheckout}
+            >
+              Checkout
+            </button>
 
-        {checkoutMessage && (
-          <div className="alert alert-success mt-3">
-            {checkoutMessage}
+
+            {checkoutMessage && (
+              <div className="alert alert-success mt-3">
+                {checkoutMessage}
+              </div>
+
+            )}
           </div>
-        )}
+        </div>
       </div>
-
     </div>
   );
 }
-
 
 export default ShoppingCart;

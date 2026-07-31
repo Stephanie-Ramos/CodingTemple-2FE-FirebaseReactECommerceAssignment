@@ -13,12 +13,11 @@ function Cart() {
 
   return (
     <div className="container py-4">
-      <h1 className="display-5 fw-bold text-dark">
+      <h1 className="display-5 fw-bold mb-4 text-dark">
         Shopping Cart
       </h1>
 
       <ShoppingCart />
-
     </div>
   );
 }
