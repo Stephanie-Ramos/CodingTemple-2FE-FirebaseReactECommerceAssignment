@@ -1,18 +1,29 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getProducts } from "../services/api";
+import { getProducts, getProductsByCategory, } from "../services/api";
 import ProductCard from "./ProductCard";
 
-function ProductList() {
+type ProductListProps = {
+  selectedCategory: string;
+};
+
+
+
+function ProductList({
+  selectedCategory,
+}: ProductListProps) {
   const {
     data: products,
     isLoading,
     error,
   } = useQuery({
-    // This is the unique name React Query uses to cache the data
-    queryKey: ["products"],
-    // This tells React Query which function to call to fetch the data
-    queryFn: getProducts,
+    // When the category changes, so does the queryKey
+    queryKey: ["products", selectedCategory],
+    // If no category is selected, fetch all products. Otherwise, fetch only the selected category
+    queryFn: () =>
+      selectedCategory
+        ? getProductsByCategory(selectedCategory)
+        : getProducts(),
   });
 
   if (isLoading) {
