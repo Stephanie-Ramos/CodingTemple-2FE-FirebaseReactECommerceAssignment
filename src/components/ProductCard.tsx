@@ -58,11 +58,6 @@ function ProductCard({ product }: ProductCardProps) {
           {product.description.substring(0, 100)}...
         </p>
 
-        {/* Rating */}
-        <p>
-          ⭐ {product.rating.rate} ({product.rating.count} reviews)
-        </p>
-
         {/* Price */}
         <h4 className="text-success fw-bold">
           ${product.price}

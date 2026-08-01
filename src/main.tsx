@@ -5,6 +5,7 @@ import ReactDOM from "react-dom/client";
 // Import React Query
 // QueryClient: creates the object that manages all your API requests and cache
 // QueryClientProvider: makes that client available to every component in your app
+// import "./importProducts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // The Provider gives every component access to the Redux store.
 import { Provider } from "react-redux";
