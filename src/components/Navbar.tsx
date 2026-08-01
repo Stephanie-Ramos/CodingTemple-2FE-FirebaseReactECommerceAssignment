@@ -5,6 +5,8 @@ import { useSelector } from "react-redux";
 // Imports the TypeScript type describing your Redux state
 import type { RootState } from "../redux/store";
 
+import { logoutUser } from "../firebase/authService";
+
 // Navbar Component
 // This component can be reused anywhere in your application
 function Navbar() {
@@ -25,6 +27,16 @@ function Navbar() {
     // is the starting value.
     0
   );
+
+  // logoutUser() logs out the user
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      alert("Logged out successfully.");
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     // Navigation Element
@@ -64,8 +76,14 @@ function Navbar() {
             </span>
           </Link>
 
+          {/* Logout Button */}
+          <button
+            className="btn btn-outline-danger ms-2"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
         </div>
-
       </div>
     </nav>
   );
