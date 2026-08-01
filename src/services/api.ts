@@ -1,4 +1,16 @@
-import { collection, getDocs, query, where } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  getDoc,
+  query,
+  where,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+} from "firebase/firestore";
+
+
 import { db } from "../firebase/firebase";
 import type { Product } from "../types/Product";
 
@@ -10,6 +22,23 @@ export const getProducts = async (): Promise<Product[]> => {
     id: doc.id,
     ...(doc.data() as Omit<Product, "id">),
   }));
+};
+
+// Get a single product
+export const getProduct = async (
+  id: string
+): Promise<Product | null> => {
+  const docRef = doc(db, "products", id);
+  const snapshot = await getDoc(docRef);
+
+  if (!snapshot.exists()) {
+    return null;
+  }
+
+  return {
+    id: snapshot.id,
+    ...(snapshot.data() as Omit<Product, "id">),
+  };
 };
 
 
@@ -40,4 +69,30 @@ export const getProductsByCategory = async (
     id: doc.id,
     ...(doc.data() as Omit<Product, "id">),
   }));
+};
+
+// Add create product: creates a new document in the products collection
+export const createProduct = async (
+  product: Omit<Product, "id">
+): Promise<void> => {
+  await addDoc(collection(db, "products"), product);
+};
+
+// Add Update Product: finds a product by its Firestore document ID and updates it
+export const updateProduct = async (
+  id: string,
+  product: Omit<Product, "id">
+): Promise<void> => {
+  const productRef = doc(db, "products", id);
+
+  await updateDoc(productRef, {
+    ...product,
+  });
+};
+
+// Add Delete Product: deletes the selected product document from Firestore
+export const deleteProduct = async (
+  id: string
+): Promise<void> => {
+  await deleteDoc(doc(db, "products", id));
 };

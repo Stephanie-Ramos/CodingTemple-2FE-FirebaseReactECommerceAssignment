@@ -8,6 +8,9 @@ import { addToCart } from "../redux/cartSlice";
 // The Product interface describes the structure of a product received from the FakeStore API
 import type { Product } from "../types/Product";
 
+import { Link } from "react-router-dom";
+import { deleteProduct } from "../services/api";
+
 // Define Props
 type ProductCardProps = {
   product: Product;
@@ -17,6 +20,23 @@ type ProductCardProps = {
 function ProductCard({ product }: ProductCardProps) {
   // Redux Dispatch: This gives the component access to Redux 
   const dispatch = useDispatch();
+
+  const handleDelete = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this product?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteProduct(product.id);
+
+      // Refresh the page so the product list updates
+      window.location.reload();
+    } catch (error) {
+      console.error("Error deleting product:", error);
+    }
+  };
 
   return (
     // Bootstrap Card
@@ -62,6 +82,22 @@ function ProductCard({ product }: ProductCardProps) {
         <h4 className="text-success fw-bold">
           ${product.price}
         </h4>
+
+        {/* Edit Button */}
+        <Link
+          to={`/edit-product/${product.id}`}
+          className="btn btn-warning mb-2"
+        >
+          Edit
+        </Link>
+
+        {/* Delete Button */}
+        <button
+          className="btn btn-danger mb-2"
+          onClick={handleDelete}
+        >
+          Delete
+        </button>
 
         {/* Add to Cart Button */}
         <button 

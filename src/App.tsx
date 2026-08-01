@@ -8,6 +8,9 @@ import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Navbar from "./components/Navbar";
 
+import AddProduct from "./pages/AddProduct";
+import EditProduct from "./pages/EditProduct";
+
 function App() {
   return (
     <BrowserRouter>
@@ -17,6 +20,8 @@ function App() {
         <Route path="/" element={<Home />} />
         {/* React renders the Cart component. */}
         <Route path="/cart" element={<Cart />} />
+        <Route path="/add-product" element={<AddProduct />} />
+        <Route path="/edit-product/:id" element={<EditProduct />} />
       </Routes>
     </BrowserRouter>
   );
