@@ -1,267 +1,339 @@
-# Advanced React E-Commerce Web App
+# Firebase E-Commerce Application
 
 ## Overview
 
-This project is an advanced React e-commerce web application built with **React**, **TypeScript**, **Redux Toolkit**, **React Query**, **React Router**, **Axios**, and **Bootstrap**. The application uses the **FakeStoreAPI** to simulate an online shopping experience, allowing users to browse products, filter by category, add items to a shopping cart, manage quantities, and complete a simulated checkout.
+This project is a React + TypeScript e-commerce application built as part of the Coding Temple Front-End Engineering curriculum. The application began as an advanced e-commerce app that consumed data from the FakeStore API. It was later migrated to Firebase, replacing the external API with Firestore and Firebase Authentication while preserving the original shopping experience.
 
-The project demonstrates modern React development practices including asynchronous data fetching, global state management, routing, persistent storage, reusable components, and responsive design.
-
----
-
-## Features
-
-### Product Catalog
-
-- Fetches all products from the FakeStore API using React Query.
-- Displays:
-  - Product image
-  - Product title
-  - Category
-  - Description
-  - Rating
-  - Price
-- Handles broken product images by displaying a placeholder image.
-- Responsive Bootstrap product grid.
-
-### Dynamic Category Filtering
-
-- Dynamically loads product categories from the FakeStore API.
-- Allows users to filter products by category.
-- Updates the product list without reloading the page.
-
-### Shopping Cart
-
-- Built using Redux Toolkit.
-- Add products directly from the Home page.
-- Remove products from the cart.
-- Increase and decrease product quantities.
-- Automatically removes products when quantity reaches zero.
-- Calculates:
-  - Total number of products
-  - Total purchase price
-- Cart badge in the navigation bar updates automatically.
-
-### Session Storage
-
-- Shopping cart persists using browser sessionStorage.
-- Cart is restored after refreshing the browser.
-- Session storage is cleared after checkout.
-
-### Checkout
-
-- Simulates an online checkout.
-- Clears:
-  - Redux cart state
-  - Session Storage
-- Displays a confirmation message after successful checkout.
-
-### Responsive User Interface
-
-- Bootstrap responsive layout
-- Dark navigation bar
-- Shopping cart badge
-- Responsive product cards
-- Order summary panel
-- Mobile-friendly design
+The application allows users to register, log in, manage their profile, browse products stored in Firestore, manage a shopping cart, place orders, and review their order history.
 
 ---
 
-## Technologies Used
+## Learning Objectives
+
+This project demonstrates how to:
+
+- Integrate Firebase Authentication into a React application
+- Store and retrieve data using Cloud Firestore
+- Perform full CRUD operations with Firestore
+- Manage application state using Redux Toolkit
+- Fetch asynchronous data with React Query
+- Navigate between pages using React Router
+- Build responsive layouts with Bootstrap
+- Store shopping cart data using Session Storage
+- Organize a scalable React application using reusable components and services
+
+---
+
+# Technologies Used
 
 - React
 - TypeScript
-- React Router
+- Vite
+- Firebase Authentication
+- Cloud Firestore
+- React Router DOM
 - Redux Toolkit
 - React Redux
-- React Query (@tanstack/react-query)
+- React Query (TanStack Query)
 - Axios
 - Bootstrap 5
-- Vite
-- FakeStoreAPI
 
 ---
 
-## Project Structure
+# Features
 
+## Authentication
+
+Users can:
+
+- Register using email and password
+- Log into an existing account
+- Log out securely
+- Authenticate with Firebase Authentication
+
+During registration:
+
+- A Firebase Authentication account is created.
+- A corresponding user document is created in the Firestore `users` collection.
+
+---
+
+## User Profile Management
+
+Each authenticated user has a profile stored in Firestore.
+
+Users can:
+
+- View their profile
+- Update profile information
+  - Name
+  - Address
+- Delete their profile
+- Delete their Firebase Authentication account
+
+---
+
+## Product Management
+
+Unlike the previous version that consumed the FakeStore API, this application stores products inside Cloud Firestore.
+
+Features include:
+
+- View all products
+- Filter products by category
+- Add new products
+- Edit existing products
+- Delete products
+
+Products are stored in the Firestore `products` collection.
+
+---
+
+## Shopping Cart
+
+Redux Toolkit manages the shopping cart.
+
+Users can:
+
+- Add products to the cart
+- Remove products
+- Increase quantity
+- Decrease quantity
+- View total items
+- View total price
+
+The cart is persisted using Session Storage.
+
+---
+
+## Order Management
+
+When users complete checkout:
+
+- The order is stored in Firestore.
+- The shopping cart is cleared.
+- Users are redirected directly to the newly created Order Details page.
+
+Each order stores:
+
+- User ID
+- Order creation date
+- Products
+- Quantities
+- Total price
+
+Orders are stored in the Firestore `orders` collection.
+
+---
+
+## Order History
+
+Authenticated users can:
+
+- View all previous orders
+- Open individual order details
+- View:
+  - Products purchased
+  - Quantity
+  - Price
+  - Order date
+  - Total cost
+
+---
+
+## Responsive Navigation
+
+The application includes a responsive Bootstrap navigation bar.
+
+Desktop navigation displays:
+
+- Home
+- Cart
+- Add Product
+- Orders
+- Profile
+- Register
+- Login
+- Logout
+
+On smaller devices:
+
+- Navigation collapses into a Bootstrap hamburger menu.
+
+Navigation automatically updates depending on whether the user is logged in.
+
+---
+
+# Firebase Collections
+
+The application uses three Firestore collections.
+
+## users
+
+Stores profile information.
+
+Example:
+
+```text
+users
+ └── uid
+      ├── email
+      ├── name
+      ├── address
+      └── createdAt
 ```
-src/
+
+---
+
+## products
+
+Stores product catalog.
+
+Example:
+
+```text
+products
+ └── productId
+      ├── title
+      ├── description
+      ├── category
+      ├── image
+      └── price
+```
+
+---
+
+## orders
+
+Stores completed purchases.
+
+Example:
+
+```text
+orders
+ └── orderId
+      ├── userId
+      ├── createdAt
+      ├── totalPrice
+      └── products[]
+```
+
+---
+
+# Project Structure
+
+```text
+src
 │
-├── components/
+├── components
 │   ├── CategorySelect.tsx
 │   ├── Navbar.tsx
 │   ├── ProductCard.tsx
+│   ├── ProductForm.tsx
 │   ├── ProductList.tsx
 │   └── ShoppingCart.tsx
 │
-├── pages/
+├── firebase
+│   ├── authService.ts
+│   ├── firebase.ts
+│   ├── orderService.ts
+│   ├── productService.ts
+│   └── userService.ts
+│
+├── pages
+│   ├── AddProduct.tsx
+│   ├── Cart.tsx
+│   ├── EditProduct.tsx
 │   ├── Home.tsx
-│   └── Cart.tsx
+│   ├── Login.tsx
+│   ├── Orders.tsx
+│   ├── OrderDetails.tsx
+│   ├── Profile.tsx
+│   └── Register.tsx
 │
-├── redux/
-│   ├── cartSlice.ts
-│   └── store.ts
+├── redux
 │
-├── services/
-│   └── api.ts
+├── types
 │
-├── types/
-│   └── Product.ts
-│
-├── utils/
-│   └── cartStorage.ts
-│
-├── App.tsx
-├── main.tsx
-└── index.css
+└── utils
 ```
 
 ---
 
-## Installation
+# Running the Project
 
-Clone the repository.
-
-```bash
-git clone <repository-url>
-```
-
-Navigate into the project.
+## Clone the repository
 
 ```bash
-cd advanced-react-ecommerce
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 ```
 
-Install dependencies.
+---
+
+## Install dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server.
+---
+
+## Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open your browser and navigate to:
+---
 
-```
-http://localhost:5173
+# Firebase Configuration
+
+Create a Firebase project and enable:
+
+- Firebase Authentication
+- Cloud Firestore
+
+Update your Firebase configuration inside:
+
+```text
+src/firebase/firebase.ts
 ```
 
 ---
 
-## API Endpoints
+# Migrating from the FakeStore API
 
-### Get All Products
+This project originally consumed product data from:
 
-```
-GET https://fakestoreapi.com/products
-```
+- FakeStore API
 
-### Get Categories
+The application was migrated to Firebase by:
 
-```
-GET https://fakestoreapi.com/products/categories
-```
-
-### Get Products by Category
-
-```
-GET https://fakestoreapi.com/products/category/{category}
-```
+- Importing the original FakeStore products into Firestore
+- Replacing all API calls with Firestore queries
+- Replacing authentication with Firebase Authentication
+- Replacing product CRUD operations with Firestore CRUD operations
+- Creating Firestore collections for users, products, and orders
+- Implementing persistent user profiles
+- Implementing order history stored in Firestore
 
 ---
 
-## Redux Store
+# Future Improvements
 
-The application uses Redux Toolkit to manage the shopping cart.
+Potential enhancements include:
 
-Reducers include:
-
-- addToCart
-- removeFromCart
-- updateQuantity
-- clearCart
-
----
-
-## Session Storage
-
-The shopping cart is stored using:
-
-```
-sessionStorage
-```
-
-Helper functions are located in:
-
-```
-src/utils/cartStorage.ts
-```
-
-Functions include:
-
-- getCart()
-- saveCart()
-- clearCartStorage()
-
----
-
-## React Query
-
-React Query is used for:
-
-- Fetching products
-- Fetching categories
-- Fetching products by category
-- Caching API responses
-- Managing loading and error states
-
----
-
-## Routing
-
-The application uses React Router.
-
-Routes include:
-
-| Route | Description |
-|--------|-------------|
-| / | Home Page |
-| /cart | Shopping Cart |
-
----
-
-## Future Improvements
-
-- Product search functionality
-- Product sorting (price/rating)
-- User authentication
-- Wishlist feature
-- Dark mode toggle
-- Product details page
-- Favorites
+- Product image uploads using Firebase Storage
+- Product search
+- Product sorting
+- Wishlist/Favorites
+- Admin dashboard
+- Protected admin routes
 - Pagination
-- Toast notifications
-- Unit testing
+- Product reviews
+- User avatars
+- Stripe payment integration
+- Dark mode
 
 ---
 
-## Learning Objectives Demonstrated
-
-- React Functional Components
-- React Hooks
-- TypeScript Interfaces
-- React Router
-- Redux Toolkit
-- React Query
-- Axios
-- State Management
-- Browser Session Storage
-- Component Composition
-- Responsive Bootstrap Layouts
-- API Integration
-- Conditional Rendering
-
----
