@@ -14,6 +14,9 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 
+import Orders from "./pages/Orders";
+import OrderDetails from "./pages/OrderDetails";
+
 function App() {
   return (
     <BrowserRouter>
@@ -29,6 +32,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:id" element={<OrderDetails />} />
       </Routes>
     </BrowserRouter>
   );

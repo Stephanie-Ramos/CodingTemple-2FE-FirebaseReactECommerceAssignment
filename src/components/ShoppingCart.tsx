@@ -1,8 +1,8 @@
-// In this component, it stores the checkout success message
-import { useState } from "react";
 // useDispatch(): Allows the component to send actions to Redux
 // useSelector(): Allows the component to read data from the Redux store
 import { useDispatch, useSelector } from "react-redux";
+
+import { useState } from "react";
 
 // Import Redux Actions
 // clearCart: Removes every product from the cart
@@ -14,20 +14,22 @@ import type { RootState } from "../redux/store";
 // Imports a helper function that removes the cart from sessionStorage
 import { clearCartStorage } from "../utils/cartStorage";
 
+import { createOrder } from "../firebase/orderService";
+import { useNavigate } from "react-router-dom";
 
 // Component
 function ShoppingCart() {
   // Redux Dispatch: Every Redux update starts here
   const dispatch = useDispatch();
-  // Checkout Message State: React automatically updates the page
-  const [checkoutMessage, setCheckoutMessage] = useState("");
 
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  const navigate = useNavigate();
 
   // Read Redux Cart
   const cartItems = useSelector(
     (state: RootState) => state.cart
   );
-
 
   // Calculate total number of products
   const totalItems = cartItems.reduce(
@@ -36,7 +38,6 @@ function ShoppingCart() {
     // Starts counting from zero
     0
   );
-
 
   // Calculate total price
   const totalPrice = cartItems.reduce(
@@ -62,61 +63,60 @@ function ShoppingCart() {
     );
   };
 
-// Decrease Quantity
-const decreaseQuantity = (
-  id: string,
-  currentQuantity: number
-) => {
+  // Decrease Quantity
+  const decreaseQuantity = (
+    id: string,
+    currentQuantity: number
+  ) => {
 
-  if (currentQuantity === 1) {
-    // Removes the product completely
-    dispatch(removeFromCart(id));
-    return;
-  }
+    if (currentQuantity === 1) {
+      // Removes the product completely
+      dispatch(removeFromCart(id));
+      return;
+    }
 
-  dispatch(
-    updateQuantity({
-      id,
-      // Otherwise
-      quantity: currentQuantity - 1,
-    })
-  );
-};
-
-  // Checkout Function
-  const handleCheckout = () => {
-
-    // Clear Redux cart
-    dispatch(clearCart());
-
-    // Clear sessionStorage
-    clearCartStorage();
-
-    // Display success message
-    setCheckoutMessage(
-      "Checkout successful! Your cart has been cleared."
+    dispatch(
+      updateQuantity({
+        id,
+        // Otherwise
+        quantity: currentQuantity - 1,
+      })
     );
   };
 
+  // Checkout Function
+  const handleCheckout = async () => {
+    try {
+      setIsCheckingOut(true);
 
-  // Empty cart display
+      const orderId = await createOrder(
+        cartItems,
+        totalPrice
+      );
+
+      // Clear Redux cart
+      dispatch(clearCart());
+
+      // Clear sessionStorage
+      clearCartStorage();
+
+      // Navigate to the Order Details page
+      navigate(`/orders/${orderId}`);
+    } catch (error) {
+    console.error("Checkout error:", error);
+    setIsCheckingOut(false);
+    }
+  };
+
   if (cartItems.length === 0) {
+  return (
+    <div className="container mt-4">
+      <h3>Your cart is empty.</h3>
+    </div>
+  );
+}
 
-    return (
-      <div>
-        <h3>Your cart is empty.</h3>
-        {/* Success Message */}
-        {checkoutMessage && (
-          <div className="alert alert-success mt-3">
-            {checkoutMessage}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-
-   return (
+  return (
     // Container
     <div className="container py-4 text-dark">
       {/* Bootstrap Row */}
@@ -249,17 +249,11 @@ const decreaseQuantity = (
             <button
               className="btn btn-success btn-lg mt-3"
               onClick={handleCheckout}
+              disabled={isCheckingOut}
             >
+              {isCheckingOut ? "Processing Order..." : "Checkout"}
               Checkout
             </button>
-
-            {/* Success Alert */}
-            {checkoutMessage && (
-              <div className="alert alert-success mt-3">
-                {checkoutMessage}
-              </div>
-
-            )}
           </div>
         </div>
       </div>

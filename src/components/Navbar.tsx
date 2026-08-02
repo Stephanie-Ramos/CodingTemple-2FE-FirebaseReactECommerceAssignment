@@ -1,11 +1,15 @@
 // Benefits: Faster navigation, Maintains React application state, Prevents full page reloads
 import { Link } from "react-router-dom";
+
+import { useEffect, useState } from "react";
+import { auth } from "../firebase/firebase";
+import { logoutUser } from "../firebase/authService";
+import { onAuthStateChanged, type User } from "firebase/auth";
+
 // useSelector allows a React component to read data from the Redux store
 import { useSelector } from "react-redux";
 // Imports the TypeScript type describing your Redux state
 import type { RootState } from "../redux/store";
-
-import { logoutUser } from "../firebase/authService";
 
 // Navbar Component
 // This component can be reused anywhere in your application
@@ -17,6 +21,17 @@ function Navbar() {
     // state.cart: Gets only the cart portion.
     (state: RootState) => state.cart
   );
+
+  // Track the logged-in user: updates the navbar whenever the user logs in or out
+  const [user, setUser] = useState<User | null>(null);
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return unsubscribe;
+  }, []);
+
 
   // reduce() loops through the cart array and calculates one final value
   const totalItems = cartItems.reduce(
@@ -51,42 +66,87 @@ function Navbar() {
           🛍 FakeStore
         </Link>
 
+        {/* Hamburger button */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
         {/* Navigation Buttons Container */}
-        {/* It pushes the buttons to the right */}
-        <div className="ms-auto">
+        <div className="collapse navbar-collapse" id="navbarMenu">
+          <div className="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
+            {/* Home Button */}
+            <Link
+              to="/"
+              className="btn btn-outline-light"
+            >
+              Home
+            </Link>
 
-          {/* Home Button */}
-          <Link
-            to="/"
-            className="btn btn-outline-light me-2"
-          >
-            Home
-          </Link>
+            {/* Cart Button */}
+            <Link
+              to="/cart"
+              className="btn btn-warning"
+            >
+              Cart
+              {/* Badge */}
+              <span className="badge bg-dark ms-2">
+                {/* Displays the calculated cart count */}
+                {totalItems}
+              </span>
+            </Link>
 
-          {/* Cart Button */}
-          <Link
-            to="/cart"
-            className="btn btn-warning"
-          >
-            Cart
-            {/* Badge */}
-            <span className="badge bg-dark ms-2">
-              {/* Displays the calculated cart count */}
-              {totalItems}
-            </span>
-          </Link>
+            <Link className="btn btn-outline-light" to="/add-product">
+              Add Product
+            </Link>
 
-          {/* Logout Button */}
-          <button
-            className="btn btn-outline-danger ms-2"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
+            {user ? (
+              <>
+                {/* Orders Button */}
+                <Link
+                  to="/orders"
+                  className="btn btn-outline-light"
+                >
+                  Orders
+                </Link>
+
+                {/* Profile Link */}
+                <Link className="btn btn-outline-light" to="/profile">
+                  Profile
+                </Link>
+
+                {/* Logout Button */}
+                <button
+                  className="btn btn-outline-danger"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link className="btn btn-outline-light" to="/register">
+                  Register
+                </Link>
+
+                <Link className="btn btn-success" to="/login">
+                  Login
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </nav>
   );
 }
+
 
 export default Navbar;
