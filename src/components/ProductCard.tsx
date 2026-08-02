@@ -9,6 +9,7 @@ import { addToCart } from "../redux/cartSlice";
 import type { Product } from "../types/Product";
 
 import { Link } from "react-router-dom";
+
 import { deleteProduct } from "../services/api";
 
 // Define Props

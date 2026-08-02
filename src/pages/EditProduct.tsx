@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import ProductForm from "../components/ProductForm";
-import { getProduct, updateProduct } from "../services/api";
-
 import type { Product } from "../types/Product";
+
+import { getProduct, updateProduct } from "../services/api";
 
 function EditProduct() {
   const { id } = useParams();

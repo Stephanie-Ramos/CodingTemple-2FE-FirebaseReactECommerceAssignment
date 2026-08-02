@@ -1,14 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import ProductForm from "../components/ProductForm";
-import { createProduct } from "../services/api";
 import type { Product } from "../types/Product";
+
+import { addProduct } from "../services/api";
 
 function AddProduct() {
   const navigate = useNavigate();
 
   const handleSubmit = async (product: Omit<Product, "id">) => {
     try {
-      await createProduct(product);
+      await addProduct(product);
       navigate("/");
     } catch (error) {
       console.error("Error adding product:", error);

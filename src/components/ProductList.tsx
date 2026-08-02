@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-// Imports two functions that communicate with the FakeStore API.
-//  getProducts(): Returns every product
-// getProductsByCategory(category): Returns a product category 
-import { getProducts, getProductsByCategory, } from "../services/api";
 import ProductCard from "./ProductCard";
+
+import { getProducts, getProductsByCategory } from "../services/api";
+
 
 // Props Type
 type ProductListProps = {

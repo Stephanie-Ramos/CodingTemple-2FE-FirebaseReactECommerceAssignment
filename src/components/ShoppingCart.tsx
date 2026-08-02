@@ -49,7 +49,7 @@ function ShoppingCart() {
   // Increase Quantity Function
   const increaseQuantity = (
     // Receives product id and current quantity
-    id: number,
+    id: string,
     currentQuantity: number
   ) => {
     // Sends an action to Redux.
@@ -64,7 +64,7 @@ function ShoppingCart() {
 
 // Decrease Quantity
 const decreaseQuantity = (
-  id: number,
+  id: string,
   currentQuantity: number
 ) => {
 

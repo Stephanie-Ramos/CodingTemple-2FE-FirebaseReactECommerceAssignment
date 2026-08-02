@@ -24,6 +24,7 @@ export const getProducts = async (): Promise<Product[]> => {
   }));
 };
 
+
 // Get a single product
 export const getProduct = async (
   id: string
@@ -71,14 +72,16 @@ export const getProductsByCategory = async (
   }));
 };
 
-// Add create product: creates a new document in the products collection
-export const createProduct = async (
+
+// Add product: creates a new document in the products collection
+export const addProduct = async (
   product: Omit<Product, "id">
 ): Promise<void> => {
   await addDoc(collection(db, "products"), product);
 };
 
-// Add Update Product: finds a product by its Firestore document ID and updates it
+
+// Update Product: finds a product by its Firestore document ID and updates it
 export const updateProduct = async (
   id: string,
   product: Omit<Product, "id">
@@ -90,7 +93,8 @@ export const updateProduct = async (
   });
 };
 
-// Add Delete Product: deletes the selected product document from Firestore
+
+// Delete Product: deletes the selected product document from Firestore
 export const deleteProduct = async (
   id: string
 ): Promise<void> => {
