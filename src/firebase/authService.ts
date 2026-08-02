@@ -26,6 +26,9 @@ export const registerUser = async (
   // Create user document in Firestore
   await setDoc(doc(db, "users", userCredential.user.uid), {
     email,
+    // can update profile information
+    name: "",
+    address: "",
     createdAt: new Date(),
   });
 
