@@ -22,18 +22,27 @@ function ProductCard({ product }: ProductCardProps) {
   // Redux Dispatch: This gives the component access to Redux 
   const dispatch = useDispatch();
 
+  // It will be called when the user clicks the Delete button
+  // asynchronous: This allows you to use the await keyword to wait for long-running tasks (such as deleting a document from Firestore) before continuing
+  // arrow function: when this function is called, execute the code inside the braces
   const handleDelete = async () => {
+    // window.confirm(): Displays a browser confirmation dialog, ok or cancel 
     const confirmed = window.confirm(
       "Are you sure you want to delete this product?"
     );
-
+    // if the user did not confirm, immediately exit the function
     if (!confirmed) return;
 
+    // try, catch block for error handling
     try {
+      // await: Waits until Firestore finishes deleting the product.
+      // deleteProduct(): Calls your Firestore service function which deletes the product document from Firestore
+      // product.id: Passes the Firestore document ID.
       await deleteProduct(product.id);
 
       // Refresh the page so the product list updates
       window.location.reload();
+      // if something goes wrong during the deletion
     } catch (error) {
       console.error("Error deleting product:", error);
     }

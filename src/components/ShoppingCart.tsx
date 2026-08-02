@@ -22,6 +22,7 @@ function ShoppingCart() {
   // Redux Dispatch: Every Redux update starts here
   const dispatch = useDispatch();
 
+  // Loading State
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const navigate = useNavigate();
@@ -85,25 +86,35 @@ function ShoppingCart() {
   };
 
   // Checkout Function
+  // Function declaration
+  // async: This allows the function to use await while Firebase saves the order
   const handleCheckout = async () => {
+    // Start error handling 
     try {
+      // changes isCheckingOut state to true
+      // updates the Checkout button to Processing Order
       setIsCheckingOut(true);
 
+      // Create the Order 
+      // calls your createOrder() function from orderService.ts file 
       const orderId = await createOrder(
         cartItems,
         totalPrice
       );
 
       // Clear Redux cart
+      // React automatically updates the cart badge and cart page
       dispatch(clearCart());
 
       // Clear sessionStorage
+      // This removes the saved cart from sessionStorage
       clearCartStorage();
 
       // Navigate to the Order Details page
       navigate(`/orders/${orderId}`);
     } catch (error) {
     console.error("Checkout error:", error);
+    // Turn off loading mode
     setIsCheckingOut(false);
     }
   };
@@ -246,6 +257,7 @@ function ShoppingCart() {
             </h5>
 
             {/* Checkout Button */}
+            {/* Disables button so the user cannot accidentally submit the same order multiple times */}
             <button
               className="btn btn-success btn-lg mt-3"
               onClick={handleCheckout}

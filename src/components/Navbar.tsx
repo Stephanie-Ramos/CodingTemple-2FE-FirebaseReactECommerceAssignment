@@ -23,12 +23,22 @@ function Navbar() {
   );
 
   // Track the logged-in user: updates the navbar whenever the user logs in or out
+  // Creates two variables that React manages for this state
+  // useState() returns an array containing: The current value (user)and a function that updates that value (setUser)
+  // The user variable can contain: a Firebase User object or null
   const [user, setUser] = useState<User | null>(null);
+  // listens for Firebase authentication changes
   useEffect(() => {
+    // onAuthStateChanged() is a Firebase Authentication listener
+    // Whenever something changes, Firebase automatically runs your callback
+    // If someone is logged in, set it to the current user. 
+    // If nobody is logged in, set to null 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      // updates the React state
       setUser(currentUser);
     });
 
+    // stops listening for authentication changes
     return unsubscribe;
   }, []);
 
