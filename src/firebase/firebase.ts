@@ -3,12 +3,12 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBfdmGyuO97enTb0FMpVKCkxfdk7uKNJ-c",
-  authDomain: "fir-ecommerce-63f3a.firebaseapp.com",
-  projectId: "fir-ecommerce-63f3a",
-  storageBucket: "fir-ecommerce-63f3a.firebasestorage.app",
-  messagingSenderId: "587792523504",
-  appId: "1:587792523504:web:d09862a613e684ded16235",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
